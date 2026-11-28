@@ -10,7 +10,8 @@ Sem build. Produtos servidos pelo GitHub Pages a partir da `main` (domínio em `
 
 | Produto | Onde | Endereço |
 |---|---|---|
-| Site institucional (uma página) | `index.html`, `assets/`, `404.html` | panoramaip.com.br |
+| Site institucional (página inicial) | `index.html`, `assets/`, `404.html` | panoramaip.com.br |
+| Notícias (página própria, com anúncios) | `noticias/` | panoramaip.com.br/noticias/ |
 | App da área do cliente (PWA, Supabase) | `app/` | panoramaip.com.br/app |
 | Programa para Windows (Electron, abre o app publicado) | `desktop/` | Release no GitHub |
 
@@ -18,11 +19,11 @@ Publicar = merge na `main`. Banco e funções do Supabase NÃO publicam sozinhos
 
 ## Site institucional: `index.html`
 
-Arquivo único: CSS no `<style>` do `<head>` (tokens de cor em `:root`), HTML, e um `<script>` no fim (formulário de contato via `mailto:`, brilho do vidro, animações). Sem CSP de propósito (só texto estático).
+CSS em `assets/site.css` (tokens de cor em `:root`; também usado pela página de notícias), HTML, e um `<script>` no fim (formulário de contato via `mailto:`, brilho do vidro, animações). Sem CSP de propósito (só texto estático).
 
 | Seção | Âncora |
 |---|---|
-| Cabeçalho (cápsula de vidro, menu, Entrar, Fale conosco) | `index.html` `<header class="top">` |
+| Cabeçalho (cápsula de vidro, menu com link Notícias, Entrar, Fale conosco) | `index.html` `<header class="top">` (cópia em `noticias/index.html`: mudou um, mude o outro) |
 | Abertura | `index.html#inicio` (`<main>`, `.hero`) |
 | Quem somos | `index.html#quem-somos` |
 | Por que atuar | `index.html#por-que` |
@@ -31,7 +32,13 @@ Arquivo único: CSS no `<style>` do `<head>` (tokens de cor em `:root`), HTML, e
 | Contato (formulário) | `index.html#contato`, `index.html#contact-form` |
 | Rodapé | `index.html` `<footer>` (ano em `index.html#ano`) |
 
-- `assets/`: símbolo (`simbolo.svg`, favicon) e fotos de Brasília.
+- `assets/`: estilos do site (`assets/site.css`), símbolo (`simbolo.svg`, favicon) e fotos de Brasília.
+
+## Notícias: `noticias/`
+
+- `noticias/index.html`: abertura, lista de notícias (`noticias/index.html#lista-noticias`, um `<article class="nt-item">` por notícia, a mais nova no topo) e espaços de anúncio (`.anuncio[data-slot]`: topo, meio, lateral, lateral-alto). Cabeçalho e rodapé copiados de `index.html`.
+- `noticias/noticias.css`: lista e espaços de anúncio de tamanho fixo (728×90/320×100, 300×250, 300×600), reservados antes do anúncio chegar.
+- `noticias/anuncios.js`: configuração da rede (Google AdSense: código ca-pub e um bloco de tamanho fixo por espaço) e carregamento. Vazia, esconde os espaços no site publicado e mostra molduras na prévia (ou com `?espacos=1`). Ao ligar, criar `/ads.txt` na raiz e deixar os anúncios automáticos desligados.
 - `sw.js` e `service-worker.js` (raiz): só apagam o service worker do site antigo (GoDaddy). Não mexer.
 
 ## App: `app/`
